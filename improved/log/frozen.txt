@@ -1,0 +1,116 @@
+FROZEN NOTE, study 2612, "AI as Shared Business Infrastructure: Firm Growth and the Distribution of Gains"
+(P. J. Barwick, L. Fang, J. Liu, H. Xu and Z. Yuan, NBER Working Paper 36003, November 2026). Written Tue Dec 29 15:30:40 PST 2026
+(clock from `date`), before any code was written or run.
+
+WHAT THIS BUILD IS
+Code alone, written from the paper (route 3). The data are four sets of proprietary records of an unnamed Chinese e-commerce
+platform, held by the authors under a data-use agreement; no package of the authors exists (search/SEARCH.md). The code can run
+only on made-up files here. Made-up data never give a number of the paper, and nothing computed on them is compared with the
+paper's numbers. Level sought: 4, mark "our code, never run on the authors' data".
+
+MAIN NUMBER AND ITS PLACE
+Table II, Panel A, column 1 (printed page 38): Treat x Post on log(1 + monthly sales) = 0.416, standard error (0.0127), three stars;
+"% Change" 51.6% = 100[exp(0.416) - 1]; Observations 6,020,256; R-squared 0.664. Text, section 4.1: sales rise 51.6 percent.
+Side numbers of the same panel, same code with another outcome: orders 0.385 (0.0134), 47.0%; average order price 0.009 (0.00656).
+Match rule, for whoever runs the code on the platform's records (not used here): within 4 percent in levels and the same direction;
+AND, since 0.416 has three digits and the band would not pass "no effect", rounding to 0.416 is also required because the
+coefficient is printed with three digits (the band alone passes 0.400 to 0.433, which would not round to 0.416). Both conditions hold
+together. Standard error reported beside it. The percentage 51.6 follows from the coefficient.
+
+What I had seen before writing this: the printed table and the text above (from the paper and the triage wiki page). No run.
+
+INPUTS (all proprietary, platform not named; no public address; release: the authors' extract, October 2023 to July 2025)
+Column names are not known. Our files and code use these names; a user maps the real columns in code/settings.json.
+ 1 firms.csv: firm_id, open_month (YYYY-MM, first month on the platform), province, level1_category, level2_category (primary
+   Level-2 category, fixed from pre-AI operations; paper Appendix C), flagship (1 flagship store, 0 independent third-party firm),
+   goods_type (physical, virtual, pharmaceutical, services).
+ 2 transactions.csv: firm_id, month, sales_rmb (GMV), orders, avg_order_price. One row per firm-month with any record; a month with
+   no record is a month with no transaction. Months April 2023 (pre-sample, for pre-launch annual sales) to July 2025.
+ 3 operations.csv: firm_id, month, active_products.
+ 4 ai_use.csv: firm_id, function (content_generation, business_operation), month, requests (firm-initiated requests).
+
+STEPS (paper sections 3.1 to 3.3, Table II notes, Table A.2 notes)
+ S1 Draw a random 80% of all firms (section 3.1).
+ S2 Keep firms with at least one transaction in every month October 2023 to July 2025 (22 months).
+ S3 Drop firms with more than RMB 5 million of sales in the 12 months before the April 2024 launch (April 2023 to March 2024).
+ S4 Keep firms selling physical goods.
+ S5 Adoption month of each function = first month with a request. Treated: both functions, first months at most one calendar month
+    apart; treatment month = the earlier. Never-adopters: no request for either function in October 2023 to July 2025. All other
+    firms (one function only, or both more than a month apart) leave the baseline analysis.
+ S6 Cohorts: treatment months July 2024 to June 2025 (12 cohorts).
+ S7 For each cohort g: propensity score on the treated firms of the cohort together with every never-adopter, from tenure, Level-1
+    category indicators, flagship type, and the pre-treatment averages of sales, orders and active products. Each treated firm
+    matched to the never-adopter with the closest score, WITH replacement (section 3.2 and Table A.2 notes; the census project's brief said
+    "without", the paper says "with"). Repeated matches of one control within a cohort are consolidated into one unit with a weight
+    equal to the number of matches; treated weight 1.
+ S8 Stack the 12 cohort samples; each firm-cohort unit observed over every month of October 2023 to July 2025 (22 months).
+    Treat = 1 for the cohort's treated firms; Post = 1 for months t >= G_g.
+ S9 Weighted least squares of log(1 + sales) on Treat x Post with firm-by-cohort and cohort-by-month fixed effects, matching-
+    frequency weights, standard errors clustered by the firm's Level-2 category. Report beta, SE, N, R-squared, 100[exp(beta)-1].
+ Consistency with printed counts (arithmetic on printed numbers only, a test, not a target): 6,020,256 = 22 x 273,648 firm-cohort
+ units, and 273,648 - 148,770 pairs = 124,878 consolidated control units, more than the 77,347 unique never-adopters (one control
+ can serve several cohorts). So: weights are analytic (a frequency weight would print the weighted N), the window is the full 22
+ months for every stack, and matches are consolidated within cohort.
+
+OPEN CHOICES, NOT STATED IN THE PAPER: (switch in code/settings.json = option chosen; place in the paper; why)
+ 1 sample_share = 0.8, sample_seed = 1 (3.1). The paper's draw cannot be repeated; on the real extract the draw may already be done:
+   switch draw_sample = true/false. Default true.
+ 2 active_rule = "orders >= 1 and sales > 0 in each of the 22 months; a missing row counts as no transaction" (3.1: "at least one
+   transaction in every sample month"; abstract: positive sales).
+ 3 size_cap_rmb = 5,000,000, kept when sales <= cap (3.1 and note 8: "RMB 5 million or less"); window April 2023 to March 2024
+   ("12 months before the April 2024 launch").
+ 4 goods_keep = ["physical"] (3.1).
+ 5 adoption_gap_max = 1 month, both functions required (3.2).
+ 6 never_window = October 2023 to July 2025 (3.2: "at any point during the sample period"). AI use before October 2023 cannot exist
+   (launch April 2024; pilot March 2024).
+ 7 cohort_first = 2024-07, cohort_last = 2025-06 (3.2). Treated firms whose treatment month falls outside (June 2024 content
+   generation with July 2024 business operation; July 2025) are dropped; the paper does not say what happens to them.
+ 8 ps_model = "logit" (not stated; logit is the common default). Alternative "probit".
+ 9 ps_covariates: tenure_years, flagship, Level-1 indicators (one omitted), and log(1 + x) of sales, orders, active products
+   (Table A.2 lists log(1 + Sales), log(1 + Orders), log(1 + Number of Active Products), Tenure, Flagship-Store Type).
+10 ps_time_average = "mean of monthly log(1 + x) over the cohort's pre-treatment months" (note 10 and Table A.2: time-varying
+   covariates averaged over the cohort's pre-treatment period; the order of log and average is not stated). Alternative
+   "log(1 + mean)".
+11 pre_period = October 2023 to the month before G_g (the panel's first month to the month before treatment). Alternative: April
+   2023 start (pre-sample records). Not stated.
+12 tenure_reference = years from open_month to October 2023 (Table A.2: time-invariant characteristics measured at baseline).
+13 caliper = none (3.2: "the never-adopter with the closest score"); score_scale = "probability" ("closest score").
+14 ties = the never-adopter with the smaller firm_id. Not stated.
+15 weights = "analytic" (see consistency above). Standard errors: cluster = level2_category (Table II notes);
+   small_sample = "reghdfe" (G/(G-1)) x (N-1)/(N-K), K = 1 regressor + cohort-by-month effects not nested in clusters, firm-cohort
+   effects nested in clusters not counted. Software not named; alternative "none".
+16 Singletons: none can arise (each unit has 22 months, each cohort-month has treated and control units).
+
+TESTS THAT MUST FAIL (planted errors, each a change of our code, shown to fail in test/RESULTS.txt before the end)
+ P1 a control that already adopted (control pool = firms still untreated at G_g, including later adopters and one-function users)
+ P2 a wrong event window (each stack trimmed to six months before and after G_g, the event-study window, instead of all 22 months)
+ P3 Post from the month after adoption (t > G_g)
+ P4 matching without replacement (greedy), where the paper says with replacement
+ P5 matching-frequency weights dropped (each consolidated control weight 1)
+ P6 covariates averaged over the whole panel, post-treatment months included
+ P7 standard errors clustered by month
+ P8 month effects in place of cohort-by-month effects
+ P9 activity filter that counts only the rows present (a missing month passes)
+ P10 size cap on the wrong window (October 2023 to September 2024)
+Tests (test/run_tests.py): hand-built cases for the sample and treatment steps; a brute-force nearest-neighbour check of every match;
+weights summing to the number of treated in each cohort; 22 months per unit; the WLS slope and clustered SE against a
+dummy-variable regression written separately in the test; the estimate on made-up panels against the planted effect (an oracle
+computed in the test from the generator's known effect path and cohort sizes), |z| < 4. The generator holds no printed number.
+
+ADDED Tue Dec 29 15:31:17 PST 2026, before any code: the match rule paragraph above is muddled. In full, by the project's rule: within 4 percent in levels
+and the same direction (0.39936 to 0.43264); AND, when the number has one or two digits or the band would also pass a wrong variant
+or "no effect", it must round to the printed digits. 0.416 has three digits, the band does not pass zero, and the nearest variant
+of the panel (orders, 0.385) lies outside the band, so the band alone decides here. Both conditions hold together where they apply.
+
+ADDED Tue Dec 29 15:39:38 PST 2026, after the first runs on made-up files (no number of the paper can come from them). Two choices were in the code before
+its first run but are not written above: (17) drop_perfect_predictors = true: a Level-1 category in which every firm of a cohort
+sample is treated, or every firm is a control, predicts treatment perfectly; as Stata's logit does, its firms and its indicator
+leave the propensity model, and those firms get no score and cannot be matched. (18) The degrees of freedom of the small-sample
+factor count the cohort-by-month effects less one (firm-cohort effects are nested in the clusters and count zero); reghdfe may
+count a few more redundant effects. With millions of rows the factor moves only in the sixth decimal.
+Also: the tests list grew beyond P1 to P10 above, to P11 (later adopters in the control pool) and P12 (cluster variable from the
+Level-1 sector). Planted error P4 is "without replacement where the paper says with", as written above.
+
+NOTE OF THE REPOSITORY COPY, 29 December 2026: in this public copy, one phrase that followed the paper's wording for 12 words
+(step S7) is paraphrased, two internal labels are reworded (the brief of the census project, a section title), and P1 says
+"still untreated" for the earlier wording. The note is otherwise as written before the runs.

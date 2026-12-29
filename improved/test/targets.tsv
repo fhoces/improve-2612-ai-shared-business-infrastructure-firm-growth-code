@@ -1,0 +1,9 @@
+item	value	place
+beta_sales	0.416	Table II, Panel A, column 1
+pct_sales	51.6	Table II, Panel A, column 1, % Change
+beta_orders	0.385	Table II, Panel A, column 2
+pct_orders	47.0	Table II, Panel A, column 2, % Change
+se_sales	0.0127	Table II, Panel A, column 1
+n_obs	6020256	Table II, Panel A, Observations
+pairs	148770	section 3.2
+unique_controls	77347	section 3.2

@@ -1,0 +1,47 @@
+{
+  "_about": "Every open choice of the build, with its place in the paper (NBER Working Paper 36003). See out/choices.tsv.",
+  "columns": {
+    "_about": "Names of the columns in the four input files. Change the right-hand side to the names in the platform's extract.",
+    "firms": {"firm_id": "firm_id", "open_month": "open_month", "province": "province", "level1_category": "level1_category",
+              "level2_category": "level2_category", "flagship": "flagship", "goods_type": "goods_type"},
+    "transactions": {"firm_id": "firm_id", "month": "month", "sales": "sales_rmb", "orders": "orders", "avg_order_price": "avg_order_price"},
+    "operations": {"firm_id": "firm_id", "month": "month", "active_products": "active_products"},
+    "ai_use": {"firm_id": "firm_id", "function": "function", "month": "month", "requests": "requests"}
+  },
+  "files": {"firms": "firms.csv", "transactions": "transactions.csv", "operations": "operations.csv", "ai_use": "ai_use.csv"},
+  "function_names": {"content_generation": "content_generation", "business_operation": "business_operation"},
+
+  "draw_sample": true,
+  "sample_share": 0.8,
+  "sample_seed": 1,
+  "panel_first": "2023-10",
+  "panel_last": "2025-07",
+  "active_min_orders": 1,
+  "active_needs_positive_sales": true,
+  "size_window_first": "2023-04",
+  "size_window_last": "2024-03",
+  "size_cap_rmb": 5000000,
+  "goods_keep": ["physical"],
+  "adoption_gap_max": 1,
+  "never_window_first": "2023-10",
+  "never_window_last": "2025-07",
+  "cohort_first": "2024-07",
+  "cohort_last": "2025-06",
+
+  "ps_model": "logit",
+  "ps_time_average": "mean_of_log1p",
+  "pre_period_first": "2023-10",
+  "tenure_reference": "2023-10",
+  "score_scale": "probability",
+  "caliper": null,
+  "matching": "nearest_with_replacement",
+  "ties": "smaller_firm_id",
+  "drop_perfect_predictors": true,
+
+  "outcomes": ["sales", "orders", "avg_order_price"],
+  "weights": "analytic",
+  "cluster": "level2_category",
+  "small_sample": "reghdfe",
+  "hdfe_tol": 1e-12,
+  "hdfe_maxit": 10000
+}

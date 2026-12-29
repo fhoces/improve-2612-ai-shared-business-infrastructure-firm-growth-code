@@ -1,0 +1,20 @@
+Table II, Panel A by our code, never run on the authors' data. Inputs folder: fake40k
+Numbers computed from made-up files are tests of the code, not results.
+all firms                                     40000
+S1 random draw                                32000
+S2 a transaction in every month               7744
+S3 pre-launch annual sales at most the cap    7669
+S4 physical goods                             6394
+firms, status treated                         1259
+firms, status never                           3619
+firms, status excluded                        1297
+firms, status outside_cohorts                 219
+treated firms left unmatched (no score)       0
+adopter-control pairs                         1259
+unique never-adopters used as controls        999
+firm-cohort units                             2467
+
+outcome	beta	se	pct_change	observations	r2	clusters
+sales	0.3142	0.00869	36.9	54274	0.911	106
+orders	0.2940	0.00895	34.2	54274	0.923	106
+avg_order_price	0.0028	0.00351	0.3	54274	0.961	106

@@ -1,0 +1,6 @@
+file	public address	date	sha256
+firms.csv (firm characteristics: tenure, location, product category, store type)	none: proprietary records of an unnamed Chinese e-commerce platform, used by the authors under a data-use agreement	not obtained (2026-12-29)	none
+transactions.csv (monthly transaction records: sales, orders, average order price, April 2023 to July 2025)	none: as above	not obtained (2026-12-29)	none
+operations.csv (monthly operating records: active products)	none: as above	not obtained (2026-12-29)	none
+ai_use.csv (AI-use records: function, month, firm-initiated requests)	none: as above	not obtained (2026-12-29)	none
+paper: NBER Working Paper 36003, November 2026	https://www.nber.org/papers/w36003 (DOI 10.3386/w36003)	copy saved by the census project before 2026-12-25	ef9d3fd42db8cbcbbaf9f08108f1547af3f5c8003e495d388f0ea6ce9560bb53

@@ -1,0 +1,17 @@
+CAUGHT	P1 a control that already adopted: one-function users and far-apart adopters join the never-adopters	T2 hand-built treatment and cohort; T3 never-adopters = generator's firms with no use; T4 no control firm made any AI request in the sample period; T9 80% draw: estimate (SE) against planted effect, |z| < 4
+CAUGHT	P2 wrong event window: each stack trimmed to six months before and after adoption	T7 every firm-cohort unit observed October 2023 to July 2025 (22 months); T7 observations = 22 x firm-cohort units
+CAUGHT	P3 Post from the month after adoption	T7 Treat x Post is 1 exactly for treated units from the treatment month
+CAUGHT	P4 matching without replacement (greedy), where the paper says with replacement	T5 each treated firm matched to a never-adopter at the smallest score distance (brute force); T6 controls used more than once exist (matching with replacement)
+CAUGHT	P5 matching-frequency weights dropped	T6 control weights sum to the number of treated in each cohort; T6 controls used more than once exist (matching with replacement); T7 panel weight of each unit = 1 for a treated firm, times matched in its cohort for a control
+CAUGHT	P6 covariates averaged over the whole panel, post-treatment months included	T5 pre-treatment mean of log(1+sales) recomputed from the raw file (5 firms a cohort)
+CAUGHT	P7 standard errors clustered by month	T8 SE clustered by Level-2 category against the sandwich written here
+CAUGHT	P8 month effects in place of cohort-by-month effects	T8 slope against dummy-variable WLS; T8 SE clustered by Level-2 category against the sandwich written here; T8 R-squared against dummy-variable WLS
+CAUGHT	P9a activity filter counts the rows present (a row with no order passes)	T1 hand-built sample: firms kept; T3 sample = firms recomputed from the raw files (no draw)
+CAUGHT	P9b activity filter lets one missing month pass	T1 hand-built sample: firms kept; T3 sample = firms recomputed from the raw files (no draw)
+CAUGHT	P10 size cap on the wrong window (October 2023 to September 2024)	T1 hand-built sample: firms kept; T3 sample = firms recomputed from the raw files (no draw)
+CAUGHT	P11 controls drawn from all firms still untreated at the cohort month (later adopters in the pool)	T4 no control firm made any AI request in the sample period; T6 each cohort's control pool = every never-adopter of the sample; T9 no draw: estimate (SE) against planted effect, |z| < 4; T9 80% draw: estimate (SE) against planted effect, |z| < 4
+CAUGHT	P12 the cluster variable taken from the Level-1 sector	T8 SE clustered by Level-2 category against the sandwich written here
+CAUGHT	P13 matching weight applied twice in the stacked panel (second check)	T7 panel weight of each unit = 1 for a treated firm, times matched in its cohort for a control
+CAUGHT	P14 a never-adopter matched in an earlier cohort leaves the control pool of later cohorts (second check)	T6 each cohort's control pool = every never-adopter of the sample
+CAUGHT	P15 outcome log(sales) in place of log(1 + sales) (second check)	T7 outcome = log(1 + sales) recomputed from the raw file (2,000 rows)
+16 of 16 planted errors caught by the tests.

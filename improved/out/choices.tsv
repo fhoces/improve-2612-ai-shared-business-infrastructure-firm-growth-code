@@ -1,0 +1,23 @@
+switch	value	place in the paper	note
+draw_sample, sample_share, sample_seed	true, 0.8, 1	section 3.1	the authors' draw cannot be repeated; set draw_sample false when the extract is already the 80% draw
+panel_first, panel_last	2023-10, 2025-07	section 3.1, section 3.2	22 months; every stack uses the whole window
+active_min_orders, active_needs_positive_sales	1, true	section 3.1 ("at least one transaction in every sample month"), abstract (positive sales)	a month with no record counts as no transaction
+size_window_first, size_window_last, size_cap_rmb	2023-04, 2024-03, 5000000 (kept when at most the cap)	section 3.1 and note 8	12 months before the April 2024 launch; uses pre-sample records
+goods_keep	physical	section 3.1	virtual goods, pharmaceuticals and services leave
+adoption_gap_max	1 month, both functions	section 3.2	treatment month = earlier first month
+never_window_first, never_window_last	2023-10, 2025-07	section 3.2 ("at any point during the sample period")	a record with zero requests is not use
+cohort_first, cohort_last	2024-07, 2025-06	section 3.2	not stated: joint adopters with a treatment month outside (June 2024, July 2025) are dropped
+ps_model	logit	not stated	alternative probit
+ps covariates	tenure, flagship, Level-1 indicators, log(1+x) of sales, orders, active products	section 3.2, note 10, Table A.2	one Level-1 indicator omitted
+ps_time_average	mean_of_log1p	note 10, Table A.2 notes (averaged over the cohort's pre-treatment period)	order of log and average not stated; alternative log1p_of_mean
+pre_period_first	2023-10	not stated	pre-treatment months = October 2023 to the month before the cohort's month
+tenure_reference	2023-10	Table A.2 notes (measured at baseline)	tenure in years from the first month on the platform
+score_scale, caliper	probability, none	section 3.2 ("the never-adopter with the closest score")	alternatives: linear index, a caliper
+matching	nearest, with replacement, one control per treated firm	section 3.2, Table A.2 notes
+ties	smaller firm id	not stated
+drop_perfect_predictors	true	not stated	as Stata's logit: a Level-1 category that predicts treatment perfectly leaves the model with its firms
+weights	analytic, matching frequency (treated 1)	section 3.2	the printed N (rows, not weighted rows) fits analytic weights
+fixed effects	firm-by-cohort, cohort-by-calendar-month	equation (1), Table II notes
+outcomes	log(1+x) of sales, orders, average order price	Table II notes	average order price = sales / orders (Table A.1)
+cluster	Level-2 category of the firm (fixed, from pre-AI operations)	section 3.3, Table II notes, Appendix C
+small_sample	reghdfe form (G/(G-1)) (N-1)/(N-K)	not stated (software not named)	alternative none; firm-cohort effects nested in clusters count zero
