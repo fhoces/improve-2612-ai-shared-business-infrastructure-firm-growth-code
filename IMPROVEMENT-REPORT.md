@@ -5,14 +5,14 @@
 | Study | AI as Shared Business Infrastructure: Firm Growth and the Distribution of Gains |
 | Authors | Panle Jia Barwick, Lu Fang, Jinhan Liu, Huilan Xu and Zhe Yuan, 2026 |
 | Version used | NBER Working Paper 36003, November 2026, https://doi.org/10.3386/w36003 |
-| Census score before | 3 of 7: method described in detail: the platform's records of firms, the matching by propensity score, the stacked difference in differences and the cuts of the sample are stated; the records are private and no code is published |
-| Census score after | 4 of 7: code written from the paper, from the platform's firm-month records to Table II, Panel A, tested on made-up files; mark "our code, never run on the authors' data" |
+| Census score before | 2 of 6: method described in detail: the platform's records of firms, the matching by propensity score, the stacked difference in differences and the cuts of the sample are stated; the records are private and no code is published |
+| Census score after | 3 of 6: code written from the paper, from the platform's firm-month records to Table II, Panel A, tested on made-up files; mark "our code, never run on the authors' data" |
 | Date | 29 December 2026 |
 | Done by | Claude Opus 5.5, under the census project's improvement protocol |
 | Cost | 6.26 dollars at API list prices: 3.23 for the searches, the code and its checks and 3.03 for the second check and this repository |
 
 ## 1. Summary
-The paper's main result is that adopting the platform's AI raises a firm's monthly sales by 51.6 percent (coefficient 0.416 on log(1 + sales), Table II, Panel A, column 1). The records behind it belong to an unnamed e-commerce platform and are not public, and the authors published no code. This repository adds code, written from the paper, that goes from the four kinds of records the paper describes to that table, with every open choice as a named switch; it was tested only on made-up files, so it is a level 4 improvement and gives no number of the paper.
+The paper's main result is that adopting the platform's AI raises a firm's monthly sales by 51.6 percent (coefficient 0.416 on log(1 + sales), Table II, Panel A, column 1). The records behind it belong to an unnamed e-commerce platform and are not public, and the authors published no code. This repository adds code, written from the paper, that goes from the four kinds of records the paper describes to that table, with every open choice as a named switch; it was tested only on made-up files, so it is a level 3 improvement and gives no number of the paper.
 
 ## 2. What the authors published
 The paper (NBER Working Paper 36003). No code and no data. Places searched on 29 December 2026: DataCite (by title, by the first two authors' surnames, and by the paper's DOI), which registers Harvard Dataverse, openICPSR, Zenodo and OSF deposits: nothing; GitHub repositories (two searches): nothing; GitHub code mentioning the paper's number: only third-party reading lists and notes. The census search of 25 and 26 December found no package either; the NBER author pages refused the census project's script, and OSF and Harvard Dataverse could not be searched then. A related study by some of the same authors, on field experiments in online retail, has its own published materials; it is another study and does not count here.
